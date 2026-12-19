@@ -2,8 +2,10 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { buildApp } from '../src/app.js';
 import { AppError, parseInput } from '../src/http/errors.js';
+import { createTestDb } from './database.js';
 
-const app = buildApp();
+const db = createTestDb();
+const app = buildApp({ db });
 app.get('/app-error', () => {
   throw new AppError('INSUFFICIENT_INVENTORY', 'Only 1 left');
 });
@@ -11,7 +13,10 @@ app.get('/crash', () => {
   throw new Error('password=hunter2');
 });
 app.post('/validate', (request) => parseInput(z.object({ n: z.int() }), request.body));
-afterAll(() => app.close());
+afterAll(async () => {
+  await app.close();
+  await db.destroy();
+});
 
 describe('error responses', () => {
   it('maps an AppError to its status and code', async () => {

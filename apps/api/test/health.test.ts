@@ -1,8 +1,13 @@
 import { afterAll, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { createTestDb } from './database.js';
 
-const app = buildApp();
-afterAll(() => app.close());
+const db = createTestDb();
+const app = buildApp({ db });
+afterAll(async () => {
+  await app.close();
+  await db.destroy();
+});
 
 it('reports liveness', async () => {
   const response = await app.inject({ method: 'GET', url: '/healthz' });
