@@ -1,11 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { buildApp } from '../src/app.js';
 import { AppError, parseInput } from '../src/http/errors.js';
+import { buildTestApp } from './app.js';
 import { createTestDb } from './database.js';
 
 const db = createTestDb();
-const app = buildApp({ db, holdTtlSeconds: 600 });
+const app = buildTestApp(db);
 app.get('/app-error', () => {
   throw new AppError('INSUFFICIENT_INVENTORY', 'Only 1 left');
 });

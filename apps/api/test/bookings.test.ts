@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { BookingSchema } from '@ticket-booking/shared';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { buildApp } from '../src/app.js';
+import { buildTestApp } from './app.js';
 import { createTestConcert, createTestDb, resetDatabase } from './database.js';
 
 const db = createTestDb();
-const app = buildApp({ db, holdTtlSeconds: 600 });
+const app = buildTestApp(db);
 let eventId: number;
 
 beforeEach(async () => {

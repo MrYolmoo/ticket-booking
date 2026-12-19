@@ -1,9 +1,9 @@
 import { afterAll, expect, it } from 'vitest';
-import { buildApp } from '../src/app.js';
+import { buildTestApp } from './app.js';
 import { createTestDb } from './database.js';
 
 const db = createTestDb();
-const app = buildApp({ db, holdTtlSeconds: 600 });
+const app = buildTestApp(db);
 afterAll(async () => {
   await app.close();
   await db.destroy();
