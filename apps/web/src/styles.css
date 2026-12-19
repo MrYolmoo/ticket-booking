@@ -1,0 +1,87 @@
+:root {
+  --page: #2a2bd4;
+  --ink: #14143c;
+  --paper: #ffffff;
+  --vip: #ffb1c8;
+  --front-row: #ffd84a;
+  --ga: #a4e8cb;
+
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  line-height: 1.45;
+  color: var(--paper);
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem 0;
+}
+
+.site-name {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-switcher select {
+  padding: 0.45rem 0.6rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-radius: 4px;
+}
