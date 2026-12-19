@@ -17,7 +17,8 @@
     "db:migrate": "pnpm --filter @ticket-booking/api db:migrate",
     "db:codegen": "pnpm --filter @ticket-booking/api db:codegen && prettier --write apps/api/src/db/types.ts",
     "db:seed": "pnpm --filter @ticket-booking/api db:seed",
-    "build:shared": "pnpm --filter @ticket-booking/shared build"
+    "build:shared": "pnpm --filter @ticket-booking/shared build",
+    "test:race": "pnpm build:shared && pnpm --filter @ticket-booking/api exec vitest run test/hold.test.ts --reporter=verbose"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
