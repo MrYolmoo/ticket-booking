@@ -13,6 +13,7 @@
     "db:seed": "tsx --env-file-if-exists=../../.env src/db/seed.ts"
   },
   "dependencies": {
+    "@ticket-booking/shared": "workspace:*",
     "fastify": "^5.12.10",
     "kysely": "^0.29.10",
     "pg": "^8.23.1",
