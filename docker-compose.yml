@@ -1,0 +1,23 @@
+name: ticket-booking
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: tickets
+      POSTGRES_DB: tickets
+    ports:
+      # Loopback only: these are throwaway development credentials.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tickets -d tickets -h 127.0.0.1']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:
