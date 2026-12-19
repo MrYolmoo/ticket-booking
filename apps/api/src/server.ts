@@ -1,9 +1,11 @@
 import { buildApp } from './app.js';
+import { loadConfig } from './config.js';
 
-const app = buildApp({ logger: true });
+const config = loadConfig();
+const app = buildApp({ logger: { level: config.LOG_LEVEL } });
 
 try {
-  await app.listen({ host: '0.0.0.0', port: 3000 });
+  await app.listen({ host: '0.0.0.0', port: config.PORT });
 } catch (error) {
   app.log.error(error);
   process.exit(1);
