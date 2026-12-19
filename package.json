@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "dev": "pnpm --filter @ticket-booking/api dev",
-    "db:migrate": "pnpm --filter @ticket-booking/api db:migrate"
+    "db:migrate": "pnpm --filter @ticket-booking/api db:migrate",
+    "db:codegen": "pnpm --filter @ticket-booking/api db:codegen && prettier --write apps/api/src/db/types.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

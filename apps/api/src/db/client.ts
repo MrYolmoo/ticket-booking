@@ -1,7 +1,8 @@
 import { Kysely, PostgresDialect } from 'kysely';
 import pg from 'pg';
+import type { DB } from './types.js';
 
-export function createDb(connectionString: string): Kysely<unknown> {
+export function createDb(connectionString: string): Kysely<DB> {
   const pool = new pg.Pool({
     connectionString,
     max: 10,
@@ -15,5 +16,5 @@ export function createDb(connectionString: string): Kysely<unknown> {
     process.stderr.write(`Idle Postgres connection failed: ${error.message}\n`);
   });
 
-  return new Kysely<unknown>({ dialect: new PostgresDialect({ pool }) });
+  return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
 }

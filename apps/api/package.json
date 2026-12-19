@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate.ts"
+    "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate.ts",
+    "db:codegen": "kysely-codegen --dialect postgres --env-file ../../.env --exclude-pattern \"public.kysely_*\" --out-file src/db/types.ts"
   },
   "dependencies": {
     "fastify": "^5.12.10",
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
+    "kysely-codegen": "^0.20.0",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"
   }

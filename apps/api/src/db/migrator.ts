@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CompiledQuery, type Kysely } from 'kysely';
 import { Migrator, type Migration, type MigrationProvider } from 'kysely/migration';
+import type { DB } from './types.js';
 
 // Resolves to apps/api/migrations from both src/db and dist/db.
 const MIGRATIONS_DIR = path.join(import.meta.dirname, '../../migrations');
@@ -37,7 +38,7 @@ class SqlFileMigrationProvider implements MigrationProvider {
 
 /** Applies pending migrations and returns their names. Safe to run from several instances at once. */
 export async function migrateToLatest(
-  db: Kysely<unknown>,
+  db: Kysely<DB>,
   directory = MIGRATIONS_DIR,
 ): Promise<string[]> {
   const migrator = new Migrator({ db, provider: new SqlFileMigrationProvider(directory) });
