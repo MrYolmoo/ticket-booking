@@ -1,5 +1,14 @@
 name: ticket-booking
 
+x-api: &api
+  image: ticket-booking-api
+  build:
+    context: .
+    target: api
+  environment:
+    DATABASE_URL: postgres://tickets:tickets@db:5432/tickets
+    HOLD_TTL_SECONDS: ${HOLD_TTL_SECONDS:-600}
+
 services:
   db:
     image: postgres:16-alpine
@@ -9,7 +18,7 @@ services:
       POSTGRES_DB: tickets
     ports:
       # Loopback only: these are throwaway development credentials.
-      - '127.0.0.1:5432:5432'
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
     volumes:
       - db-data:/var/lib/postgresql/data
       - ./docker/db-init:/docker-entrypoint-initdb.d:ro
@@ -18,6 +27,37 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  # Runs once and exits. Kept out of API startup so that scaling the API does not
+  # re-run it, the same way a deploy pipeline would handle migrations.
+  migrate:
+    <<: *api
+    command: ['sh', '-c', 'node dist/db/migrate.js && node dist/db/seed.js']
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/healthz']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  web:
+    image: ticket-booking-web
+    build:
+      context: .
+      target: web
+    ports:
+      - '127.0.0.1:${WEB_PORT:-8080}:8080'
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   db-data:

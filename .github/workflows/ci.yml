@@ -45,3 +45,12 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Fails unless every container builds, starts and reports healthy.
+      - run: docker compose up --build --detach --wait web
+      - run: curl --fail --silent --show-error --retry 10 --retry-connrefused http://localhost:8080/api/events/1
