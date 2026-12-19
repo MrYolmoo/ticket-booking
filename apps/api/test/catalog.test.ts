@@ -4,7 +4,7 @@ import { buildApp } from '../src/app.js';
 import { createTestConcert, createTestDb, resetDatabase } from './database.js';
 
 const db = createTestDb();
-const app = buildApp({ db });
+const app = buildApp({ db, holdTtlSeconds: 600 });
 let eventId: number;
 
 beforeEach(async () => {

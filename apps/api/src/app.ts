@@ -1,16 +1,13 @@
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
-import type { Kysely } from 'kysely';
+import { registerBookingRoutes, type BookingDependencies } from './booking/routes.js';
 import { registerCatalogRoutes } from './catalog/routes.js';
-import type { DB } from './db/types.js';
 import { registerErrorHandling } from './http/errors.js';
 
-export interface AppDependencies {
-  db: Kysely<DB>;
-}
+export type AppDependencies = BookingDependencies;
 
 /** Builds the app without listening, so tests can call it through `app.inject()`. */
 export function buildApp(
-  { db }: AppDependencies,
+  dependencies: AppDependencies,
   options: FastifyServerOptions = {},
 ): FastifyInstance {
   const app = Fastify(options);
@@ -20,7 +17,8 @@ export function buildApp(
   // would make the orchestrator restart every healthy API instance.
   app.get('/healthz', () => ({ status: 'ok' }));
 
-  registerCatalogRoutes(app, db);
+  registerCatalogRoutes(app, dependencies.db);
+  registerBookingRoutes(app, dependencies);
 
   return app;
 }
