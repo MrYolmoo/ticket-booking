@@ -38,3 +38,12 @@ export const BookingSchema = z.object({
   tickets: z.array(TicketSchema),
 });
 export type Booking = z.infer<typeof BookingSchema>;
+
+/** Lets the caller choose how the simulated payment ends. */
+export const PaymentOutcomeSchema = z.enum(['success', 'decline']);
+export type PaymentOutcome = z.infer<typeof PaymentOutcomeSchema>;
+
+export const PayBookingRequestSchema = z.object({
+  simulateOutcome: PaymentOutcomeSchema.default('success'),
+});
+export type PayBookingRequest = z.input<typeof PayBookingRequestSchema>;
