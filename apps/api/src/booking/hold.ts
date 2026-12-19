@@ -1,16 +1,20 @@
+import { randomUUID } from 'node:crypto';
 import type { CreateBookingRequest } from '@ticket-booking/shared';
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '../db/types.js';
 import { AppError } from '../http/errors.js';
+import { claimIdempotencyKey } from './idempotency.js';
 
 export interface HoldInput {
   userId: string;
   request: CreateBookingRequest;
   holdTtlSeconds: number;
+  /** Retries that reuse this key get the original booking instead of a second one. */
+  idempotencyKey: string;
 }
 
 /**
- * Reserves tickets for a user and returns the new booking's id.
+ * Reserves tickets for a user and returns the booking's id.
  *
  * Everything runs in one transaction, so a booking gets every ticket it asked
  * for or none: if any tier is short, the thrown error rolls back the booking
@@ -18,9 +22,18 @@ export interface HoldInput {
  */
 export async function holdTickets(
   db: Kysely<DB>,
-  { userId, request, holdTtlSeconds }: HoldInput,
+  { userId, request, holdTtlSeconds, idempotencyKey }: HoldInput,
 ): Promise<string> {
   return db.transaction().execute(async (trx) => {
+    const bookingId = randomUUID();
+    const existingBookingId = await claimIdempotencyKey(trx, {
+      userId,
+      key: idempotencyKey,
+      request,
+      bookingId,
+    });
+    if (existingBookingId) return existingBookingId;
+
     const tiers = await trx
       .selectFrom('ticket_tiers')
       .select(['id', 'code', 'name', 'price_cents'])
@@ -37,17 +50,17 @@ export async function holdTickets(
     const totalCents = lines.reduce((sum, line) => sum + line.tier.price_cents * line.quantity, 0);
 
     // Inserted before claiming tickets because tickets.booking_id references it.
-    const booking = await trx
+    await trx
       .insertInto('bookings')
       .values({
+        id: bookingId,
         user_id: userId,
         event_id: request.eventId,
         total_cents: totalCents,
         // The database clock, so API servers with skewed clocks agree on expiry.
         hold_expires_at: sql<Date>`now() + make_interval(secs => ${holdTtlSeconds})`,
       })
-      .returning('id')
-      .executeTakeFirstOrThrow();
+      .execute();
 
     // This is what prevents double-booking.
     //
@@ -82,7 +95,7 @@ export async function holdTickets(
 
       await trx
         .updateTable('tickets')
-        .set({ booking_id: booking.id, status: 'HELD' })
+        .set({ booking_id: bookingId, status: 'HELD' })
         .where(
           'id',
           'in',
@@ -93,7 +106,7 @@ export async function holdTickets(
       await trx
         .insertInto('booking_items')
         .values({
-          booking_id: booking.id,
+          booking_id: bookingId,
           tier_id: tier.id,
           quantity,
           unit_price_cents: tier.price_cents,
@@ -101,6 +114,6 @@ export async function holdTickets(
         .execute();
     }
 
-    return booking.id;
+    return bookingId;
   });
 }

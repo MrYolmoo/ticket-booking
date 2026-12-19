@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { CreateBookingRequest } from '@ticket-booking/shared';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { holdTickets } from '../src/booking/hold.js';
@@ -14,7 +15,12 @@ beforeEach(() => resetDatabase(db));
 afterAll(() => db.destroy());
 
 function hold(eventId: number, items: CreateBookingRequest['items']): Promise<string> {
-  return holdTickets(db, { userId: 'test-user', request: { eventId, items }, holdTtlSeconds: 600 });
+  return holdTickets(db, {
+    userId: 'test-user',
+    request: { eventId, items },
+    holdTtlSeconds: 600,
+    idempotencyKey: randomUUID(),
+  });
 }
 
 /** Starts every hold at once, then sorts the outcomes into bookings and errors. */
