@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate.ts",
-    "db:codegen": "kysely-codegen --dialect postgres --env-file ../../.env --exclude-pattern \"public.kysely_*\" --out-file src/db/types.ts"
+    "db:codegen": "kysely-codegen --dialect postgres --env-file ../../.env --exclude-pattern \"public.kysely_*\" --out-file src/db/types.ts",
+    "db:seed": "tsx --env-file-if-exists=../../.env src/db/seed.ts"
   },
   "dependencies": {
     "fastify": "^5.12.10",
