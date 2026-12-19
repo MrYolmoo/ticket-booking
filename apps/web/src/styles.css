@@ -85,3 +85,334 @@ button:disabled {
   border: 0;
   border-radius: 4px;
 }
+
+/* Headlines: one typeface, squeezed narrow and heavy like a gig poster */
+
+h1 {
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 1;
+}
+
+.event-intro {
+  padding: 1.5rem 0 2.25rem;
+  font-size: 1.125rem;
+}
+
+.event-intro h1 {
+  margin-bottom: 1.25rem;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  font-weight: 700;
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+}
+
+.button:hover:not(:disabled) {
+  background: #000;
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.text-button {
+  padding: 0.25rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+}
+
+/* Tickets: each tier has its own colour of paper */
+
+[data-tier='VIP'] {
+  --stock: var(--vip);
+}
+[data-tier='FRONT_ROW'] {
+  --stock: var(--front-row);
+}
+[data-tier='GA'] {
+  --stock: var(--ga);
+}
+
+.tiers {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr 11rem;
+  color: var(--ink);
+  background: var(--stock);
+  border-radius: 6px;
+}
+
+.ticket[data-sold-out='true'] {
+  --stock: #b9bae6;
+}
+
+.ticket-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  padding: 1.25rem 1.5rem;
+}
+
+.ticket-price {
+  justify-self: end;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 80%;
+}
+
+.ticket-body .text-button {
+  justify-self: end;
+}
+
+/* The tear line, with a half-circle punched out at each end */
+.ticket-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-left: 3px dotted var(--page);
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  position: absolute;
+  left: -0.7rem;
+  width: 1.25rem;
+  height: 0.625rem;
+  content: '';
+  background: var(--page);
+}
+
+.ticket-stub::before {
+  top: 0;
+  border-radius: 0 0 1rem 1rem;
+}
+
+.ticket-stub::after {
+  bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.ticket-stub output {
+  min-width: 2ch;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.step-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.step-button:hover:not(:disabled) {
+  color: var(--stock);
+  background: var(--ink);
+}
+
+.step-button:disabled {
+  opacity: 0.35;
+}
+
+.seat-list {
+  grid-column: 1 / -1;
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 3px dotted var(--page);
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+  gap: 0.2rem 0.5rem;
+  max-height: 14rem;
+  margin: 0.75rem 0;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+/* Order bar: always in reach while the tickets scroll */
+
+.order-bar {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+.order-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.order-bar .button {
+  flex-shrink: 0;
+}
+
+/* Checkout */
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr 22rem;
+  gap: 2.5rem;
+  align-items: start;
+  padding-top: 1.5rem;
+}
+
+.checkout h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.countdown {
+  margin-top: 1.5rem;
+  font-size: clamp(4.5rem, 15vw, 8rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--front-row);
+}
+
+.receipt {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+.receipt ul {
+  list-style: none;
+}
+
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+.receipt-line small {
+  display: block;
+}
+
+.receipt-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-top: 3px dotted var(--page);
+}
+
+/* Result screens and messages */
+
+.outcome {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+  padding-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.outcome h1 {
+  margin-bottom: 1.25rem;
+}
+
+.notice {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem 0;
+  font-size: 1.125rem;
+}
+
+.booked-tickets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+.booked-ticket {
+  display: grid;
+  min-width: 9rem;
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+  background: var(--stock);
+  border-radius: 6px;
+}
+
+.booked-ticket strong {
+  font-size: 3rem;
+  font-stretch: 70%;
+  line-height: 1.1;
+}
+
+@media (max-width: 44rem) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-stub {
+    border-top: 3px dotted var(--page);
+    border-left: 0;
+  }
+
+  .ticket-stub::before,
+  .ticket-stub::after {
+    display: none;
+  }
+
+  .order-bar {
+    bottom: 0.5rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+}

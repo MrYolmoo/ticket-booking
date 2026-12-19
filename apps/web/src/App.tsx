@@ -1,5 +1,7 @@
 import { MOCK_USERS, type UserId } from '@ticket-booking/shared';
-import { Link, useNavigate } from 'react-router';
+import { Link, Route, Routes, useNavigate } from 'react-router';
+import { BookingPage } from './BookingPage.js';
+import { EventPage } from './EventPage.js';
 import { useMockUser } from './useMockUser.js';
 
 export function App() {
@@ -30,6 +32,12 @@ export function App() {
           </select>
         </label>
       </header>
+
+      {/* Remounting on a user change clears the previous user's selection. */}
+      <Routes key={userId}>
+        <Route path="/bookings/:bookingId" element={<BookingPage userId={userId} />} />
+        <Route path="*" element={<EventPage userId={userId} />} />
+      </Routes>
     </>
   );
 }

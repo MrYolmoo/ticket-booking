@@ -80,11 +80,18 @@ export const createBooking = async (
   body: CreateBookingRequest,
 ) => (await request(BookingSchema, '/bookings', { userId, idempotencyKey, body })).data;
 
-/** Also reports how far this device's clock is from the server's, for the countdown. */
+/**
+ * Also reports how far this device's clock is from the server's, for the countdown.
+ * The Date header drops fractions of a second, so a full second is added: the
+ * countdown may end slightly early, but never after the hold has expired.
+ */
 export async function fetchBooking(userId: UserId, bookingId: string) {
   const { data, response } = await request(BookingSchema, `/bookings/${bookingId}`, { userId });
   const serverTime = Date.parse(response.headers.get('date') ?? '');
-  return { booking: data, clockOffsetMs: Number.isNaN(serverTime) ? 0 : serverTime - Date.now() };
+  return {
+    booking: data,
+    clockOffsetMs: Number.isNaN(serverTime) ? 0 : serverTime + 1000 - Date.now(),
+  };
 }
 
 export const payBooking = async (
